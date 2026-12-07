@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="GymManager.Application/GymManager.Application.csproj" />
+  <Project Path="GymManager.Domain/GymManager.Domain.csproj" />
+  <Project Path="GymManager.Infrastructure/GymManager.Infrastructure.csproj" />
+  <Project Path="GymManager/GymManager.UI.csproj" />
+</Solution>
