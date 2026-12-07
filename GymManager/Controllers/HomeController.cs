@@ -1,5 +1,4 @@
-using GymManager.Application.Tickets.Commands.AddTicket;
-using GymManager.Application.Tickets.Queries.GetTicketById;
+
 using GymManager.Models;
 using GymManager.UI.Controllers;
 using MediatR;
@@ -18,7 +17,6 @@ namespace GymManager.Controllers
         }
         public async Task<IActionResult> Index()
         {
-            throw new Exception("Nieobłużony bład.,.,.,., z kontrolera");
 
             return View();
         }
