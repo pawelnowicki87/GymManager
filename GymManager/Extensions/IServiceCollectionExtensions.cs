@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc.Razor;
+using System.Globalization;
 
 namespace GymManager.UI.Extensions
 {
@@ -29,5 +30,28 @@ namespace GymManager.UI.Extensions
             });
 
         }
+
+
+        public static void AddCulture(this IServiceCollection services)
+        {
+
+            var supportCultures = new List<CultureInfo>
+            {
+                new CultureInfo("pl"),
+                new CultureInfo("en")
+            };
+
+            CultureInfo.DefaultThreadCurrentCulture = supportCultures[0];
+            CultureInfo.DefaultThreadCurrentUICulture = supportCultures[0];
+
+            services.Configure<RequestLocalizationOptions>(options =>
+            {
+                options.DefaultRequestCulture = new Microsoft.AspNetCore.Localization.RequestCulture(supportCultures[0]);
+                options.SupportedCultures = supportCultures;
+                options.SupportedUICultures = supportCultures;
+            });
+        }
     }
+
+    
 }

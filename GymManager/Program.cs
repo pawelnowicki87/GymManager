@@ -3,6 +3,7 @@ using GymManager.Infrastructure;
 using GymManager.UI.Extensions;
 using GymManager.UI.Middlewares;
 using NLog.Web;
+using System.Globalization;
 
 
 
@@ -12,6 +13,8 @@ builder.Logging.ClearProviders();
 builder.Logging.SetMinimumLevel(LogLevel.Information);
 builder.Logging.AddNLogWeb();
 
+
+builder.Services.AddCulture();
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure();
 
