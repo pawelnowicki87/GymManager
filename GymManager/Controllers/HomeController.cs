@@ -1,4 +1,5 @@
 
+using GymManager.Application.Tickets.Commands.AddTicket;
 using GymManager.Models;
 using GymManager.UI.Controllers;
 using MediatR;
@@ -17,6 +18,8 @@ namespace GymManager.Controllers
         }
         public async Task<IActionResult> Index()
         {
+
+            await Mediator.Send(new AddTicketCommand { Name = "kurakataka" });
 
             return View();
         }

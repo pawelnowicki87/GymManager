@@ -16,7 +16,7 @@ builder.Logging.AddNLogWeb();
 
 builder.Services.AddCulture();
 builder.Services.AddApplication();
-builder.Services.AddInfrastructure();
+builder.Services.AddInfrastructure(builder.Configuration);
 
 builder.Services.DefineViewLocation(builder.Configuration);
 
