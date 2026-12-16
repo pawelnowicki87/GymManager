@@ -3,7 +3,6 @@
   "defaultProvider": "cdnjs",
   "libraries": [
     {
-      "provider": "cdnjs",
       "library": "jquery.age@1.2.4",
       "destination": "wwwroot/lib/jquery.age/"
     },
@@ -18,7 +17,6 @@
       ]
     },
     {
-      "provider": "cdnjs",
       "library": "globalize@1.7.1",
       "destination": "wwwroot/lib/globalize/",
       "files": [
@@ -65,6 +63,14 @@
       "provider": "jsdelivr",
       "library": "cldr-numbers-modern@45.0.0",
       "destination": "wwwroot/lib/cldr-numbers-modern/"
+    },
+    {
+      "provider": "jsdelivr",
+      "library": "jquery.cookie@1.4.1",
+      "destination": "wwwroot/lib/jquery.cookie/",
+      "files": [
+        "jquery.cookie.min.js"
+      ]
     }
   ]
 }

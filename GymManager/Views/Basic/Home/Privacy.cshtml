@@ -1,13 +1,16 @@
-﻿@{
-    ViewData["Title"] = "Privacy POLITYKA";
+﻿@inject IConfiguration configuration;
+
+@{
+    var templateKey = configuration.GetSection("TemplateKey").Value;
+    Layout = $"/Views/{templateKey}/Shared/_LayoutMain.cshtml";
+    ViewData["Title"] = "Polityka PRywatności";
 }
-<h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
-
-<h1>@ViewData["Title"]</h1>
-
-<h1>@ViewData["Title"]</h1>
-
-<p>pPOLITYKA PRYWATNOŚCI</p>
-
+<div class="container">
+    <div class="pt-3 pb-5">
+        <h1>@ViewBag.Title</h1>
+        <p>
+            Przykłądowa polityka prywatności
+        </p>
+    </div>
+</div>
