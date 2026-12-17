@@ -1,5 +1,6 @@
 ﻿using GymManager.Application.Common.Interfaces;
 using GymManager.Infrastructure.Persistance;
+using GymManager.Infrastructure.Services;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -21,12 +22,18 @@ namespace GymManager.Infrastructure
             services.AddDbContext<ApplicationDbContext>(options => options.UseSqlServer(connectionString)
                 .EnableSensitiveDataLogging());
 
+            services.AddSingleton<IAppSettingsService, AppSettingsService>();
+
             // dodajemy różne service z apliakcji i wywołamy je w program.cs
             return services;
+
+
         }
 
-        public static IApplicationBuilder UseInfrastructure(this IApplicationBuilder app)
+        public static IApplicationBuilder UseInfrastructure(this IApplicationBuilder app, IApplicationDbContext context, IAppSettingsService applicationDbContext)
         {
+            applicationDbContext.Update(context).GetAwaiter().GetResult();
+
             return app;
         }
     }

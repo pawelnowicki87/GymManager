@@ -1,4 +1,5 @@
 using GymManager.Application;
+using GymManager.Application.Common.Interfaces;
 using GymManager.Infrastructure;
 using GymManager.UI.Extensions;
 using GymManager.UI.Middlewares;
@@ -24,6 +25,13 @@ builder.Services.DefineViewLocation(builder.Configuration);
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
+
+using(var scope = app.Services.CreateScope())
+{
+    app.UseInfrastructure(
+        scope.ServiceProvider.GetRequiredService<IApplicationDbContext>(),
+        app.Services.GetService<IAppSettingsService>());
+}
 
 app.UseInfrastructure();
 
