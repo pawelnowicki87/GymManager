@@ -30,10 +30,9 @@ using(var scope = app.Services.CreateScope())
 {
     app.UseInfrastructure(
         scope.ServiceProvider.GetRequiredService<IApplicationDbContext>(),
-        app.Services.GetService<IAppSettingsService>());
+        app.Services.GetService<IAppSettingsService>(),
+        app.Services.GetService<IEmail>());
 }
-
-app.UseInfrastructure();
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())

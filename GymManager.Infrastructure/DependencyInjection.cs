@@ -5,9 +5,6 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace GymManager.Infrastructure
 {
@@ -22,6 +19,7 @@ namespace GymManager.Infrastructure
             services.AddDbContext<ApplicationDbContext>(options => options.UseSqlServer(connectionString)
                 .EnableSensitiveDataLogging());
 
+            services.AddSingleton<IEmail, Email>();
             services.AddSingleton<IAppSettingsService, AppSettingsService>();
 
             // dodajemy różne service z apliakcji i wywołamy je w program.cs
@@ -30,9 +28,14 @@ namespace GymManager.Infrastructure
 
         }
 
-        public static IApplicationBuilder UseInfrastructure(this IApplicationBuilder app, IApplicationDbContext context, IAppSettingsService applicationDbContext)
+        public static IApplicationBuilder UseInfrastructure(this IApplicationBuilder app, 
+            IApplicationDbContext context, 
+            IAppSettingsService appSettingsService,
+            IEmail email)
         {
-            applicationDbContext.Update(context).GetAwaiter().GetResult();
+            appSettingsService.Update(context).GetAwaiter().GetResult();
+            email.Update(appSettingsService).GetAwaiter().GetResult();
+
 
             return app;
         }

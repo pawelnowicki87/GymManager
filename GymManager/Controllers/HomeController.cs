@@ -1,4 +1,5 @@
 
+using GymManager.Application.Contacts.Commands;
 using GymManager.Application.Tickets.Commands.AddTicket;
 using GymManager.Models;
 using GymManager.UI.Controllers;
@@ -28,8 +29,16 @@ namespace GymManager.Controllers
 
         public IActionResult Contact()
         {
-            return View();
+            return View(new SendContactEmailCommand());
         }
 
+        [ValidateAntiForgeryToken]
+        [HttpPost]
+        public async Task<IActionResult> Contact(SendContactEmailCommand command)
+        {
+            await Mediator.Send(command);
+
+            return RedirectToAction("Contact");
+        }
     }
 }
