@@ -42,6 +42,7 @@
         "supplemental/numberingSystems.json",
         "supplemental/plurals.json",
         "supplemental/ordinals.json",
+        "supplemental/currencyData.json",
         "supplemental/calendarData.json",
         "supplemental/timeData.json",
         "supplemental/units.json",

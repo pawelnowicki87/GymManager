@@ -58,20 +58,10 @@
 
     <div class="privacy-police-info" style="display: none">
         Serwis wykorzystuje pliki cookies. Korzystając ze strony wyrażasz zgodę na wykorzystanie plików cookies
-        <button onclick="closePrivacyPolice()" type="button" class="btn btn-light btn-sm mx-3 my-1 privacy-policy-btn">Ok, rozumiem.</button>
+        <button type="button" class="btn btn-light btn-sm mx-3 my-1 privacy-policy-btn">Ok, rozumiem.</button>
     </div>
 
-    <script>
-        $(document).ready(function () {
-            if ($.cookie("privacyPolicy") !== "1")
-                $(".privacy-police-info").show();
-        });
-
-        function closePrivacyPolice() {
-            $(".privacy-police-info").hide();
-            $.cookie("privacyPolicy", "1", { path: '/', expires: 365 });
-        }
-    </script>
+    <script src="~/js/privacy-policy.js" asp-append-version="true"></script>
 
     @await RenderSectionAsync("Scripts", required: false)
 

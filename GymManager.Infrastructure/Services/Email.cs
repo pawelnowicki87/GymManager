@@ -1,44 +1,32 @@
-﻿using GymManager.Application.Common.Interfaces;
+﻿using Google.Apis.Gmail.v1;
+using GymManager.Application.Common.Interfaces;
 using GymManager.Application.Dictionaries;
-using MailKit;
-using MailKit.Net.Smtp;
 using MimeKit;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using System.Buffers.Text;
+using GmailMessage = Google.Apis.Gmail.v1.Data.Message;
 
 namespace GymManager.Infrastructure.Services;
 
 public class Email : IEmail
 {
-    private string _hostSmtp;
-    private int _port;
+    private readonly Lazy<GmailService> _gmail;
     private string _senderEmail;
-
-    private string _senderEmailPassword;
-
     private string _senderName;
 
-    private string _senderLogin;
+    public Email(Lazy<GmailService> gmail)
+    {
+        _gmail = gmail;
+    }
 
     public async Task Update(IAppSettingsService appSettingService)
     {
-        _hostSmtp = await appSettingService.Get(SettingsDict.HostSmtp);
-        _port = Convert.ToInt32(await appSettingService.Get(SettingsDict.Port));
-
         _senderEmail = await appSettingService.Get(SettingsDict.SenderEmail);
-
-        _senderEmailPassword = await appSettingService.Get(SettingsDict.SenderEmailPassword);
-
         _senderName = await appSettingService.Get(SettingsDict.SenderName);
-
-        _senderLogin = await appSettingService.Get(SettingsDict.SenderLogin);
-
     }
-
 
     public async Task SendAsync(string subject, string body, string to, string attachmentPath = null)
     {
+        var gmail = _gmail.Value;
         var message = new MimeMessage();
 
         message.From.Add(new MailboxAddress(_senderName, _senderEmail));
@@ -64,18 +52,17 @@ public class Email : IEmail
 
         message.Body = builder.ToMessageBody();
 
-        using (var client = new SmtpClient())
+        var format = FormatOptions.Default.Clone();
+        format.NewLineFormat = NewLineFormat.Dos;
+
+        using var buffer = new MemoryStream();
+        await message.WriteToAsync(format, buffer);
+
+        var request = new GmailMessage
         {
-            await client.ConnectAsync(_hostSmtp, _port,
-                MailKit.Security.SecureSocketOptions.Auto);
+            Raw = Base64Url.EncodeToString(buffer.ToArray())
+        };
 
-            await client.AuthenticateAsync(!string.IsNullOrWhiteSpace
-                (_senderLogin) ? _senderLogin : _senderEmail, _senderEmailPassword);
-
-            await client.SendAsync(message);
-
-            await client.DisconnectAsync(true);
-
-        }
+        await gmail.Users.Messages.Send(request, "me").ExecuteAsync();
     }
 }

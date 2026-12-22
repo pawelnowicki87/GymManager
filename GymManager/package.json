@@ -1,0 +1,9 @@
+{
+  "name": "gymmanager-ui",
+  "private": true,
+  "devDependencies": {
+    "@types/globalize": "^1.5.6",
+    "@types/jquery": "^3.5.0",
+    "@types/jquery.cookie": "^1.4.36"
+  }
+}
