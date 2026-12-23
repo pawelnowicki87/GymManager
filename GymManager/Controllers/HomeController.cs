@@ -49,6 +49,8 @@ namespace GymManager.Controllers
                 return View(command);
             }
 
+            TempData["Success"] = "Wiadomość zostala wysłana do administratora";
+
             return RedirectToAction("Contact");
         }
     }

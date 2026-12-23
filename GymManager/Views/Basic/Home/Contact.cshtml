@@ -9,6 +9,12 @@
     ViewData["Title"] = "Kontakt";
 }
 
+@section Styles {
+    <link rel="stylesheet" href="~/lib/toastr.js/toastr.min.css" />
+
+}
+
+
 <div id="carouselExampleControls" class="carousel slide mt-3 mb-3" data-bs-ride="carousel">
     <div class="carousel-inner">
         <div class="carousel-item active">
@@ -35,7 +41,7 @@
 
 <div class="container">
     <div class="row mt-3 mb-5">
-        <h2>@ViewBag.Title</h2>
+        <h2><i class="fa-solid fa-envelope-open-text text-danger me-2" aria-hidden="true"></i>@ViewBag.Title</h2>
 
         @using (Html.BeginForm("Contact", "Home")) 
         {
@@ -72,7 +78,7 @@
             @Html.ReCaptcha()
 
            <button type="submit" class="btn btn-primary btn-lg mt-4">
-               Wyślij wiadomość
+               <i class="fa-solid fa-paper-plane me-2" aria-hidden="true"></i>Wyślij wiadomość
            </button>
         }
     </div>
@@ -80,5 +86,13 @@
 
 
 @section Scripts {
+    <script src="~/lib/toastr.js/toastr.min.js"></script>
     <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        if ('@TempData["Success"]')
+        {
+            toastr.success('@TempData["Success"]')
+        }
+    </script>
 }
